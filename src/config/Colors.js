@@ -5,10 +5,12 @@ export const AppColors = {
   cyan: '#3EC9E0',
   lightCyan: '#C2EBF5',
   gray: '#6B7280',
+  appGray:'#8A8A8E',
   lightGray: '#F4F6F8',
   border: '#E5E7EB',
   inputLine: '#E5E7EB',
-  checkGreen: '#22C55E',
+  checkGreen: '#4ACE05',
   transparent: 'transparent',
   themeColor:'#F3B418',
+  themeColorLight:'#FAE9B9',
 };

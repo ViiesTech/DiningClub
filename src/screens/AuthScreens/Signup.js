@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import ScreenWrapper from '../../components/ScreenWrapper';
 import AuthHeader from '../../components/AuthHeader';
 import CustomInput from '../../components/CustomInput';
@@ -125,25 +124,20 @@ const Signup = ({ navigation }) => {
   };
 
   return (
-    <ScreenWrapper backgroundColor={AppColors.white}>
-      <KeyboardAwareScrollView
-        bounces={false}
-        contentContainerStyle={styles.contentContainer}
-        enableAutomaticScroll
-        enableOnAndroid
-        extraHeight={responsiveHeight(8)}
-        extraScrollHeight={responsiveHeight(10)}
-        keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
-        keyboardOpeningTime={0}
-        keyboardShouldPersistTaps="handled"
-        resetScrollToCoords={{ x: 0, y: 0 }}
-        showsVerticalScrollIndicator={false}
-        style={styles.keyboardAwareScroll}
-      >
-        <AuthHeader
-          subtitle="Please Tell Us About You - Step 1 of 4"
-          title="Sign Up"
-        />
+    <ScreenWrapper
+      backgroundColor={AppColors.white}
+      keyboardAware={true}
+      contentContainerStyle={{ paddingBottom: responsiveHeight(5) }}
+      keyboardAwareProps={{
+        extraHeight: responsiveHeight(15),
+        extraScrollHeight: responsiveHeight(15),
+        enableOnAndroid: true,
+      }}
+    >
+      <AuthHeader
+        subtitle="Please Tell Us About You - Step 1 of 4"
+        title="Sign Up"
+      />
         <LineBreak val={3} />
         <View>
           <CustomInput
@@ -369,7 +363,6 @@ const Signup = ({ navigation }) => {
             title="Click Here To Go To Step 2 of 4"
           />
         </View>
-      </KeyboardAwareScrollView>
     </ScreenWrapper>
   );
 };
@@ -420,7 +413,7 @@ const styles = StyleSheet.create({
     borderRadius: responsiveHeight(0.35),
     justifyContent: 'center',
     marginTop: responsiveHeight(1.7),
-    minHeight: responsiveHeight(4.85),
+    minHeight: responsiveHeight(5.2),
     paddingHorizontal: responsiveWidth(3),
     paddingVertical: 0,
   },

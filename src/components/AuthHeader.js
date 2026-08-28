@@ -18,6 +18,7 @@ const AuthHeader = ({
   onPressBack,
   containerStyle,
   logoStyle,
+  logoSize,
   titleStyle,
   subtitleStyle,
   titleRowStyle,
@@ -26,7 +27,14 @@ const AuthHeader = ({
 }) => {
   return (
     <View style={[styles.container, containerStyle]}>
-      <Image source={AppImages.logoSmall} style={[styles.logo, logoStyle]} />
+      <Image
+        source={AppImages.logoSmall}
+        style={[
+          styles.logo,
+          logoSize ? { width: logoSize, height: logoSize } : null,
+          logoStyle,
+        ]}
+      />
       <View style={[styles.titleRow, titleRowStyle]}>
         {showBackButton ? (
           <TouchableOpacity
@@ -41,24 +49,28 @@ const AuthHeader = ({
             />
           </TouchableOpacity>
         ) : null}
-        <View style={[styles.titleContainer, titleContainerStyle]}>
-          <BoldText
-            align={showBackButton ? 'left' : 'center'}
-            color="#111111"
-            size={2.2}
-            style={[styles.title, titleStyle]}
-            title={title}
-          />
-        </View>
+        {title ? (
+          <View style={[styles.titleContainer, titleContainerStyle]}>
+            <BoldText
+              align={showBackButton ? 'left' : 'center'}
+              color="#111111"
+              size={2.2}
+              style={[styles.title, titleStyle]}
+              title={title}
+            />
+          </View>
+        ) : null}
       </View>
-      <NormalText
-        align={subtitleAlign}
-        color="#535353"
-        size={1.8}
-        style={[styles.subtitle, subtitleStyle]}
-        title={subtitle}
-        width={subtitleWidth}
-      />
+      {subtitle ? (
+        <NormalText
+          align={subtitleAlign}
+          color="#535353"
+          size={1.8}
+          style={[styles.subtitle, subtitleStyle]}
+          title={subtitle}
+          width={subtitleWidth}
+        />
+      ) : null}
     </View>
   );
 };

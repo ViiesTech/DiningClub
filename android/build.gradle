@@ -6,6 +6,7 @@ buildscript {
         targetSdkVersion = 36
         ndkVersion = "27.1.12297006"
         kotlinVersion = "2.1.20"
+        REACT_NATIVE_NODE_MODULES_DIR = "$rootDir/../node_modules/react-native"
     }
     repositories {
         google()
@@ -24,6 +25,27 @@ allprojects {
         mavenCentral()
         maven {
             url("$rootDir/../node_modules/@react-native-async-storage/async-storage/android/local_repo")
+        }
+    }
+
+    tasks.withType(Exec) {
+        environment "PATH", "$rootDir:" + System.getenv("PATH")
+    }
+    
+    project.ext.REACT_NATIVE_NODE_MODULES_DIR = "$rootDir/../node_modules/react-native"
+}
+
+subprojects {
+    afterEvaluate { project ->
+        if (project.hasProperty('android')) {
+            project.android {
+                compileSdk = rootProject.ext.compileSdkVersion
+                buildToolsVersion = rootProject.ext.buildToolsVersion
+
+                defaultConfig {
+                    targetSdk = rootProject.ext.targetSdkVersion
+                }
+            }
         }
     }
 }

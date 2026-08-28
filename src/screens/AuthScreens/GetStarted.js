@@ -1,11 +1,13 @@
 import React from 'react';
 import { ImageBackground, ScrollView, StyleSheet, View } from 'react-native';
+import { useDispatch } from 'react-redux';
 import ScreenWrapper from '../../components/ScreenWrapper';
 import Button from '../../components/Button';
 import BoldText from '../../components/BoldText';
 import NormalText from '../../components/NormalText';
 import { AppImages } from '../../config/Images';
 import { AppColors } from '../../config/Colors';
+import { setCategory } from '../../redux/slices/appSlice';
 import {
   responsiveHeight,
   responsiveWidth,
@@ -27,6 +29,8 @@ const categoryButtons = [
 ];
 
 const GetStarted = ({ navigation }) => {
+  const dispatch = useDispatch();
+
   const handlePrimaryAction = title => {
     if (title === 'Create Your Dining Club Account') {
       navigation.navigate('Signup');
@@ -39,6 +43,21 @@ const GetStarted = ({ navigation }) => {
     }
 
     navigation.navigate('BenfitSummary');
+  };
+
+  const handleCategoryAction = title => {
+    if (title === 'Log Out Of Your Account') {
+      return;
+    }
+
+    let category = 'Sit-Down';
+    if (title.includes('Fast-Food')) category = 'Fast-Food';
+    else if (title.includes('Pizza')) category = 'Pizza';
+    else if (title.includes('Specialty')) category = 'Specialty';
+    else if (title.includes('Other Business')) category = 'Other Business';
+
+    dispatch(setCategory(category));
+    navigation.navigate('MainStack', { screen: 'Home' });
   };
 
   return (
@@ -90,6 +109,7 @@ const GetStarted = ({ navigation }) => {
               <Button
                 key={title}
                 title={title}
+                onPress={() => handleCategoryAction(title)}
                 activeOpacity={0.85}
                 backgroundColor="#F6B512"
                 textColor={AppColors.black}

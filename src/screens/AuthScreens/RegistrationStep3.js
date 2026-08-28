@@ -50,7 +50,7 @@ const options = [
   {
     id: 'no-code',
     label: 'I Do Not Have A Sign Up Code',
-    requiresCode: true,
+    requiresCode: false,
   },
 ];
 
@@ -110,15 +110,27 @@ const RegistrationStep3 = ({ navigation }) => {
     });
   };
 
+  const handlePress = () => {
+    if (inputRef.current) {
+      inputRef.current.blur();
+      setTimeout(() => {
+        inputRef.current.focus();
+      }, 50);
+    }
+  };
+
   return (
-    <ScreenWrapper backgroundColor="#FFFFFF">
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        keyboardVerticalOffset={
-          Platform.OS === 'ios' ? responsiveHeight(1.5) : 0
-        }
-        style={styles.container}
-      >
+    <ScreenWrapper
+      backgroundColor="#FFFFFF"
+      keyboardAware={true}
+      contentContainerStyle={{ paddingBottom: responsiveHeight(5) }}
+      keyboardAwareProps={{
+        enableOnAndroid: true,
+        extraHeight: responsiveHeight(8),
+        extraScrollHeight: responsiveHeight(8),
+      }}
+    >
+      <View style={styles.container}>
         <View>
           <AuthHeader
             containerStyle={styles.header}
@@ -157,7 +169,7 @@ const RegistrationStep3 = ({ navigation }) => {
                   {isSelected && option.requiresCode ? (
                     <TouchableOpacity
                       activeOpacity={0.95}
-                      onPress={() => inputRef.current?.focus()}
+                      onPress={handlePress}
                       style={styles.codeFieldTouchArea}
                     >
                       <TextInput
@@ -181,7 +193,7 @@ const RegistrationStep3 = ({ navigation }) => {
           </View>
         </View>
 
-        <View>
+        <View style={{ flex: 1, justifyContent: 'flex-end' }}>
           <Button
             activeOpacity={0.85}
             backgroundColor="#F5B312"
@@ -192,7 +204,7 @@ const RegistrationStep3 = ({ navigation }) => {
             title="Click Here To Go To Step 4 of 4"
           />
         </View>
-      </KeyboardAvoidingView>
+      </View>
     </ScreenWrapper>
   );
 };
@@ -261,10 +273,10 @@ const styles = StyleSheet.create({
     marginTop: responsiveHeight(1.35),
   },
   hiddenInput: {
-    height: 0,
+    height: 1,
     opacity: 0,
     position: 'absolute',
-    width: 0,
+    width: 1,
   },
   codeGroup: {
     flexDirection: 'row',

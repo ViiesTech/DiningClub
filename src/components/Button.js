@@ -2,14 +2,12 @@ import React from 'react';
 import { TouchableOpacity, StyleSheet } from 'react-native';
 import BoldText from './BoldText';
 import { AppColors } from '../config/Colors';
-import {
-  responsiveHeight,
-} from '../globalFunctions/Resposive_Dimensions';
+import { responsiveHeight } from '../globalFunctions/Resposive_Dimensions';
 
 const Button = ({
   title = 'Button',
   onPress,
-  backgroundColor = AppColors.lightCyan,
+  backgroundColor = AppColors.themeColor,
   textColor = AppColors.navy,
   size,
   align = 'center',
@@ -23,7 +21,11 @@ const Button = ({
     activeOpacity={activeOpacity}
     disabled={disabled}
     onPress={onPress}
-    style={[styles.btn, { backgroundColor, opacity: disabled ? 0.5 : 1 }, style]}
+    style={[
+      styles.btn,
+      { backgroundColor, opacity: disabled ? 0.5 : 1 },
+      style,
+    ]}
   >
     <BoldText
       title={title}
@@ -38,10 +40,11 @@ const Button = ({
 
 const styles = StyleSheet.create({
   btn: {
-    borderRadius: responsiveHeight(1.5),
+    borderRadius: responsiveHeight(0.8),
     paddingVertical: responsiveHeight(1.8),
     alignItems: 'center',
     justifyContent: 'center',
+    width:'100%',
   },
 });
 

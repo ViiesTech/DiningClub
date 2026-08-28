@@ -1,4 +1,5 @@
 #!/bin/sh
+export PATH=/usr/local/bin:/opt/homebrew/bin:/Users/usmanbadar/.nvm/versions/node/v20.17.0/bin:$PATH
 
 #
 # Copyright © 2015 the original authors.

@@ -1,15 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
   StyleSheet,
   Text,
   View,
+  TouchableOpacity,
 } from 'react-native';
 import {
   CodeField,
   Cursor,
-  useBlurOnFulfill,
   useClearByFocusCell,
 } from 'react-native-confirmation-code-field';
 import ScreenWrapper from '../../components/ScreenWrapper';
@@ -25,11 +25,20 @@ const CELL_COUNT = 6;
 
 const OtpVerfiy = ({ navigation }) => {
   const [otp, setOtp] = useState('');
-  const ref = useBlurOnFulfill({ value: otp, cellCount: CELL_COUNT });
+  const ref = useRef(null);
   const [codeFieldProps, getCellOnLayoutHandler] = useClearByFocusCell({
     value: otp,
     setValue: setOtp,
   });
+
+  const handlePress = () => {
+    if (ref.current) {
+      ref.current.blur();
+      setTimeout(() => {
+        ref.current.focus();
+      }, 50);
+    }
+  };
 
   return (
     <ScreenWrapper backgroundColor="#FFFFFF">
@@ -52,39 +61,49 @@ const OtpVerfiy = ({ navigation }) => {
               titleStyle={styles.title}
             />
 
-            <CodeField
-              ref={ref}
-              {...codeFieldProps}
-              autoComplete={Platform.select({
-                android: 'sms-otp',
-                default: 'one-time-code',
-              })}
-              cellCount={CELL_COUNT}
-              keyboardType="number-pad"
-              onChangeText={setOtp}
-              rootStyle={styles.codeFieldRoot}
-              textContentType="oneTimeCode"
-              value={otp}
-              renderCell={({ index, symbol, isFocused }) => {
-                const isAccent = index >= 2;
+            <TouchableOpacity
+              activeOpacity={1}
+              onPress={handlePress}
+              style={styles.codeFieldRoot}
+            >
+              <CodeField
+                ref={ref}
+                {...codeFieldProps}
+                autoComplete={Platform.select({
+                  android: 'sms-otp',
+                  default: 'one-time-code',
+                })}
+                cellCount={CELL_COUNT}
+                keyboardType="number-pad"
+                onChangeText={setOtp}
+                rootStyle={{
+                  flex: 1,
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                }}
+                textContentType="oneTimeCode"
+                value={otp}
+                renderCell={({ index, symbol, isFocused }) => {
+                  const isAccent = index >= 2;
 
-                return (
-                  <View
-                    key={index}
-                    onLayout={getCellOnLayoutHandler(index)}
-                    style={[
-                      styles.codeCell,
-                      isAccent ? styles.codeCellAccent : styles.codeCellNeutral,
-                      isFocused ? styles.codeCellFocused : null,
-                    ]}
-                  >
-                    <Text style={styles.codeCellText}>
-                      {symbol || (isFocused ? <Cursor /> : '')}
-                    </Text>
-                  </View>
-                );
-              }}
-            />
+                  return (
+                    <View
+                      key={index}
+                      onLayout={getCellOnLayoutHandler(index)}
+                      style={[
+                        styles.codeCell,
+                        isAccent ? styles.codeCellAccent : styles.codeCellNeutral,
+                        isFocused ? styles.codeCellFocused : null,
+                      ]}
+                    >
+                      <Text style={styles.codeCellText}>
+                        {symbol || (isFocused ? <Cursor /> : '')}
+                      </Text>
+                    </View>
+                  );
+                }}
+              />
+            </TouchableOpacity>
           </View>
 
           <View style={styles.footer}>
@@ -124,6 +143,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginTop: responsiveHeight(6.6),
     width: '100%',
+    height: responsiveHeight(5.1),
   },
   codeCell: {
     alignItems: 'center',

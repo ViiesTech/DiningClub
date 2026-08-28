@@ -18,6 +18,7 @@ const NormalText = ({
   mrgnTop,
   fontWeight,
   style,
+  txtDecorationLine,
 }) => {
   return (
     <Text
@@ -29,6 +30,7 @@ const NormalText = ({
           textAlign: align,
           fontFamily: font,
           fontWeight: fontWeight,
+          textDecorationLine: txtDecorationLine,
         },
         width !== undefined ? { width: responsiveWidth(width) } : null,
         mrgnTop !== undefined ? { marginTop: responsiveHeight(mrgnTop) } : null,

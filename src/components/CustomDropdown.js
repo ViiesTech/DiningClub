@@ -52,6 +52,7 @@ const CustomDropdown = ({
   dropDownDirection = 'BOTTOM',
   listMode = 'SCROLLVIEW',
   showTickIcon = false,
+  ...rest
 }) => {
   const isOutlined = variant === 'outlined';
   const pickerItems = (items || options).map(item => {
@@ -120,6 +121,7 @@ const CustomDropdown = ({
         itemSeparatorStyle={[styles.itemSeparator, itemSeparatorStyle]}
         zIndex={zIndex}
         zIndexInverse={zIndexInverse}
+        {...rest}
       />
       {!isOutlined ? <View style={styles.line} /> : null}
     </View>
@@ -148,10 +150,11 @@ const styles = StyleSheet.create({
   },
   pickerText: {
     color: AppColors.black,
-    fontSize: responsiveFontSize(1.34),
+    fontSize: responsiveFontSize(1.6),
   },
   pickerPlaceholder: {
     color: AppColors.gray,
+    fontSize: responsiveFontSize(1.6),
   },
   line: {
     height: 1,
@@ -177,7 +180,7 @@ const styles = StyleSheet.create({
   },
   listItemLabel: {
     color: '#B9B9B9',
-    fontSize: responsiveFontSize(1.26),
+    fontSize: responsiveFontSize(1.6),
     marginLeft: 0,
   },
   itemSeparator: {

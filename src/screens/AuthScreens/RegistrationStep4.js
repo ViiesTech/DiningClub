@@ -101,10 +101,11 @@ const RegistrationStep4 = ({ navigation }) => {
       backgroundColor={AppColors.white}
       keyboardAware
       scrollable
-      contentContainerStyle={{ paddingBottom: responsiveHeight(2.5) }}
+      contentContainerStyle={{ paddingBottom: responsiveHeight(6) }}
       keyboardAwareProps={{
-        extraHeight: responsiveHeight(8),
-        extraScrollHeight: responsiveHeight(8),
+        extraHeight: responsiveHeight(15),
+        extraScrollHeight: responsiveHeight(15),
+        enableOnAndroid: true,
       }}
     >
       <View>
@@ -367,7 +368,7 @@ const RegistrationStep4 = ({ navigation }) => {
           <Button
             activeOpacity={0.85}
             backgroundColor="#F5B312"
-            onPress={() => {}}
+            onPress={() => navigation?.navigate?.('PaymentConfirmation')}
             style={styles.primaryButton}
             textColor="#111111"
             textStyle={styles.primaryButtonText}

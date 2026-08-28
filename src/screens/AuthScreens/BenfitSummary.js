@@ -6,8 +6,10 @@ import {
   Text,
   View,
 } from 'react-native';
+import { useDispatch } from 'react-redux';
 import ScreenWrapper from '../../components/ScreenWrapper';
 import Button from '../../components/Button';
+import { setCategory } from '../../redux/slices/appSlice';
 import { AppImages } from '../../config/Images';
 import { AppColors } from '../../config/Colors';
 import {
@@ -59,6 +61,7 @@ const OfferCard = ({ title, body }) => {
 };
 
 const BenfitSummary = ({ navigation }) => {
+  const dispatch = useDispatch();
   return (
     <ScreenWrapper backgroundColor={AppColors.white} noPadding>
       <ScrollView
@@ -104,6 +107,10 @@ const BenfitSummary = ({ navigation }) => {
           <View style={styles.buttonStack}>
             <Button
               title="Click Here For Other Business Offers Within 25 Miles Of Your Location"
+              onPress={() => {
+                dispatch(setCategory('Other Business'));
+                navigation.navigate('MainStack', { screen: 'Home' });
+              }}
               activeOpacity={0.85}
               backgroundColor={AppColors.themeColor}
               textColor={AppColors.black}

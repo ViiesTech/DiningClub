@@ -108,6 +108,8 @@ android {
     }
 }
 
+project.ext.REACT_NATIVE_NODE_MODULES_DIR = "${rootDir}/../node_modules/react-native"
+
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
